@@ -7,6 +7,14 @@ terraform {
       version = "~> 3.100"
     }
   }
+
+  backend "azurerm" {
+    resource_group_name  = "rg-pas-aujourdhui"
+    storage_account_name = "stpasaujourdhui"
+    container_name       = "tfstate"
+    key                  = "pas-aujourdhui.tfstate"
+    use_oidc             = true
+  }
 }
 
 provider "azurerm" {
