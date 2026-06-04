@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏃‍♂️ Générateur d'Excuses Running</title>
+    <script>
+      (() => {
+        const param = new URLSearchParams(window.location.search).get("clawpilotTheme");
+        const theme =
+          param || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+        document.documentElement.setAttribute("data-theme", theme);
+      })();
+    </script>
+    <style>
+      :root {
+        color-scheme: light;
+        --cp-bg: #f7f4ef;
+        --cp-bg-elevated: #fcfbf8;
+        --cp-surface: #ffffff;
+        --cp-surface-soft: #f5f5f5;
+        --cp-border: #dedede;
+        --cp-border-strong: #919191;
+        --cp-text: #242424;
+        --cp-text-muted: #5c5c5c;
+        --cp-text-soft: #6f6f6f;
+        --cp-accent: #b11f4b;
+        --cp-accent-hover: #9a1a41;
+        --cp-accent-soft: rgba(177, 31, 75, 0.08);
+        --cp-accent-fg: #ffffff;
+        --cp-success: #16a34a;
+        --cp-danger: #dc2626;
+        --cp-warning: #f59e0b;
+        --cp-link: #0078d4;
+        --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+        --cp-overlay: rgba(255, 255, 255, 0.8);
+        --cp-panel: rgba(255, 255, 255, 0.86);
+        --cp-panel-strong: rgba(255, 255, 255, 0.96);
+        --cp-sheen: rgba(255, 255, 255, 0.55);
+        --cp-highlight: rgba(177, 31, 75, 0.12);
+      }
+      html[data-theme="dark"] {
+        color-scheme: dark;
+        --cp-bg: #3d3b3a;
+        --cp-bg-elevated: #343231;
+        --cp-surface: #292929;
+        --cp-surface-soft: #2e2e2e;
+        --cp-border: #474747;
+        --cp-border-strong: #5f5f5f;
+        --cp-text: #dedede;
+        --cp-text-muted: #919191;
+        --cp-text-soft: #b0b0b0;
+        --cp-accent: #fd8ea1;
+        --cp-accent-hover: #fb7b91;
+        --cp-accent-soft: rgba(253, 142, 161, 0.14);
+        --cp-accent-fg: #1a1a1a;
+        --cp-success: #4ade80;
+        --cp-danger: #f87171;
+        --cp-warning: #fbbf24;
+        --cp-link: #4da6ff;
+        --cp-shadow: 0 18px 48px rgba(0, 0, 0, 0.32);
+        --cp-overlay: rgba(41, 41, 41, 0.88);
+        --cp-panel: rgba(41, 41, 41, 0.72);
+        --cp-panel-strong: rgba(41, 41, 41, 0.96);
+        --cp-sheen: rgba(255, 255, 255, 0.04);
+        --cp-highlight: rgba(253, 142, 161, 0.12);
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Segoe UI", Aptos, Calibri, -apple-system, BlinkMacSystemFont, sans-serif;
+        background: var(--cp-bg);
+        color: var(--cp-text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 2rem 1rem;
+      }
+
+      .container {
+        max-width: 640px;
+        width: 100%;
+      }
+
+      header {
+        text-align: center;
+        margin-bottom: 2rem;
+      }
+
+      header h1 {
+        font-size: 1.75rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+      }
+
+      header p {
+        color: var(--cp-text-muted);
+        font-size: 0.95rem;
+      }
+
+      .card {
+        background: var(--cp-surface);
+        border: 1px solid var(--cp-border);
+        border-radius: 16px;
+        padding: 1.5rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 0 2px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.14);
+      }
+
+      .card h2 {
+        font-size: 1rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        color: var(--cp-text);
+      }
+
+      .option-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+        gap: 0.5rem;
+      }
+
+      .option-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.25rem;
+        padding: 0.75rem 0.5rem;
+        border: 1.5px solid var(--cp-border);
+        border-radius: 0.625rem;
+        background: var(--cp-surface-soft);
+        cursor: pointer;
+        transition: all 0.15s ease;
+        font-family: inherit;
+        font-size: 0.85rem;
+        color: var(--cp-text);
+      }
+
+      .option-btn:hover {
+        border-color: var(--cp-accent);
+        background: var(--cp-accent-soft);
+      }
+
+      .option-btn.selected {
+        border-color: var(--cp-accent);
+        background: var(--cp-accent-soft);
+        color: var(--cp-accent);
+        font-weight: 600;
+      }
+
+      .option-btn .emoji {
+        font-size: 1.5rem;
+      }
+
+      .slider-section {
+        margin-top: 1rem;
+      }
+
+      .slider-section label {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.85rem;
+        color: var(--cp-text-muted);
+        margin-bottom: 0.5rem;
+      }
+
+      .slider-section label span {
+        font-weight: 600;
+        color: var(--cp-accent);
+      }
+
+      input[type="range"] {
+        width: 100%;
+        accent-color: var(--cp-accent);
+        cursor: pointer;
+      }
+
+      .generate-btn {
+        width: 100%;
+        padding: 1rem;
+        border: none;
+        border-radius: 0.625rem;
+        background: var(--cp-accent);
+        color: var(--cp-accent-fg);
+        font-family: inherit;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.15s ease;
+      }
+
+      .generate-btn:hover {
+        background: var(--cp-accent-hover);
+      }
+
+      .generate-btn:active {
+        transform: scale(0.98);
+      }
+
+      .result-card {
+        background: var(--cp-surface);
+        border: 1.5px solid var(--cp-accent);
+        border-radius: 16px;
+        padding: 2rem 1.5rem;
+        margin-top: 1.5rem;
+        text-align: center;
+        box-shadow: 0 0 2px rgba(0,0,0,0.12), 0 1px 2px rgba(0,0,0,0.14);
+        animation: fadeIn 0.3s ease;
+      }
+
+      .result-card .excuse-text {
+        font-size: 1.2rem;
+        line-height: 1.6;
+        font-style: italic;
+        color: var(--cp-text);
+        margin-bottom: 1rem;
+      }
+
+      .result-card .copy-btn {
+        padding: 0.5rem 1rem;
+        border: 1px solid var(--cp-border);
+        border-radius: 0.625rem;
+        background: var(--cp-surface-soft);
+        color: var(--cp-text-muted);
+        font-family: inherit;
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: all 0.15s ease;
+      }
+
+      .result-card .copy-btn:hover {
+        border-color: var(--cp-accent);
+        color: var(--cp-accent);
+      }
+
+      @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      footer {
+        margin-top: 2rem;
+        text-align: center;
+        color: var(--cp-text-muted);
+        font-size: 0.8rem;
+      }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🏃‍♂️ Pas Aujourd'hui...</h1>
+            <p>Génère l'excuse parfaite pour sécher ta course à pied</p>
+        </header>
+
+        <div class="card">
+            <h2>😤 Ton humeur</h2>
+            <div class="option-grid" id="mood-grid">
+                <button class="option-btn" data-value="fatigué">
+                    <span class="emoji">😴</span>
+                    Fatigué
+                </button>
+                <button class="option-btn" data-value="flemme">
+                    <span class="emoji">🦥</span>
+                    Flemme
+                </button>
+                <button class="option-btn" data-value="stressé">
+                    <span class="emoji">😰</span>
+                    Stressé
+                </button>
+                <button class="option-btn" data-value="bonne humeur">
+                    <span class="emoji">😄</span>
+                    Bonne humeur
+                </button>
+                <button class="option-btn" data-value="grognon">
+                    <span class="emoji">😠</span>
+                    Grognon
+                </button>
+                <button class="option-btn" data-value="philosophe">
+                    <span class="emoji">🤔</span>
+                    Philosophe
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🎭 Type d'excuse</h2>
+            <div class="option-grid" id="type-grid">
+                <button class="option-btn" data-value="météo">
+                    <span class="emoji">🌧️</span>
+                    Météo
+                </button>
+                <button class="option-btn" data-value="santé">
+                    <span class="emoji">🤕</span>
+                    Santé
+                </button>
+                <button class="option-btn" data-value="agenda">
+                    <span class="emoji">📅</span>
+                    Agenda
+                </button>
+                <button class="option-btn" data-value="philosophique">
+                    <span class="emoji">📚</span>
+                    Philosophique
+                </button>
+                <button class="option-btn" data-value="technique">
+                    <span class="emoji">👟</span>
+                    Technique
+                </button>
+                <button class="option-btn" data-value="absurde">
+                    <span class="emoji">🤪</span>
+                    Absurde
+                </button>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>⚡ Niveau de mauvaise foi</h2>
+            <div class="slider-section">
+                <label>
+                    <span id="level-label">Modéré</span>
+                </label>
+                <input type="range" id="level-slider" min="1" max="5" value="3">
+            </div>
+        </div>
+
+        <button class="generate-btn" id="generate-btn">✨ Générer mon excuse</button>
+
+        <div class="result-card hidden" id="result">
+            <p class="excuse-text" id="excuse-text"></p>
+            <button class="copy-btn" id="copy-btn">📋 Copier l'excuse</button>
+        </div>
+
+        <footer>
+            <p>Aucune excuse n'a été maltraitée lors de la création de cette app. 🐾</p>
+        </footer>
+    </div>
+
+    <script>
+    (() => {
+        const state = { mood: null, type: null, level: 3 };
+
+        const excuses = {
+            météo: {
+                fatigué: [
+                    "Il fait {weather} dehors et mon corps a clairement besoin d'hibernation, pas de cardio.",
+                    "Avec ce temps, même les canards restent chez eux. Je ne suis pas plus courageux qu'un canard.",
+                    "La météo dit {weather}... mon canapé dit 'reste'. Je suis démocrate, la majorité l'emporte."
+                ],
+                flemme: [
+                    "Il pleut des cordes. Enfin, je crois. J'ai pas vérifié mais ça doit être ça.",
+                    "Le vent souffle à au moins 3 km/h. Trop dangereux pour un athlète de mon calibre.",
+                    "Il fait {weather}. Ce serait irrespectueux envers les vrais coureurs de sortir par ce temps."
+                ],
+                stressé: [
+                    "Le stress + la pluie = un rhume assuré. Mon médecin imaginaire me l'a confirmé.",
+                    "Il fait {weather} et mon niveau de cortisol est déjà au plafond, pas besoin d'en rajouter.",
+                    "Par ce temps, je risque de glisser, me blesser, et manquer encore plus de boulot. Non merci."
+                ],
+                "bonne humeur": [
+                    "Il fait {weather} mais je suis trop bien là, ça serait gâcher ma bonne humeur de sortir !",
+                    "Pourquoi risquer un rhume quand on est si bien au chaud avec un bon moral ?",
+                    "Le soleil de mon sourire compense largement l'absence de running aujourd'hui."
+                ],
+                grognon: [
+                    "Il fait {weather} ET je suis de mauvais poil. Personne ne veut me croiser dehors.",
+                    "La météo est aussi pourrie que mon humeur. Match nul. Je reste chez moi.",
+                    "Si je sors par ce temps dans cet état, je risque de crier sur un pigeon. Non."
+                ],
+                philosophe: [
+                    "La pluie nous rappelle que la nature aussi a besoin de repos. Je m'aligne avec l'univers.",
+                    "Courir sous la {weather}... Est-ce du courage ou de l'acharnement mal placé ?",
+                    "Le sage sait quand agir et quand contempler la pluie depuis sa fenêtre."
+                ]
+            },
+            santé: {
+                fatigué: [
+                    "Mon corps m'envoie des signaux clairs : 14h de sommeil et ce n'est toujours pas assez.",
+                    "J'ai une douleur suspecte dans le {body_part}. Mieux vaut ne pas prendre de risque.",
+                    "Le surentraînement est un vrai danger. Ma sieste de 3h me protège de ce fléau."
+                ],
+                flemme: [
+                    "J'ai lu que le repos est aussi important que l'entraînement. Aujourd'hui c'est jour de repos.",
+                    "Mon {body_part} fait un bruit bizarre. C'est sûrement rien mais... mieux vaut prévenir.",
+                    "Les scientifiques disent qu'il faut écouter son corps. Le mien dit 'Netflix'."
+                ],
+                stressé: [
+                    "Mon rythme cardiaque est déjà à 120 bpm au repos. Pas besoin de running pour ça.",
+                    "L'OMS dit que le stress chronique fatigue le corps. Courir serait de l'automutilation.",
+                    "Ma tension est celle d'un sprinter... sauf que je suis assis. Mission accomplie."
+                ],
+                "bonne humeur": [
+                    "Je me sens tellement bien que c'est sûrement mon corps qui me dit de récupérer !",
+                    "Les endorphines sont déjà au max sans courir. Pourquoi forcer la machine ?",
+                    "Je préfère préserver mon énergie positive plutôt que la gaspiller sur le bitume."
+                ],
+                grognon: [
+                    "J'ai mal partout. Au {body_part}, au moral, à l'existence. Le running ne soigne pas ça.",
+                    "Mon corps est un temple... en ruines. On ne fait pas courir un monument historique.",
+                    "Je me suis réveillé avec une douleur au {body_part}. Probablement une tendinite. Ou la flemme."
+                ],
+                philosophe: [
+                    "Le corps est un véhicule. Aujourd'hui, il est en mode économie d'énergie.",
+                    "Prendre soin de soi, c'est aussi savoir s'arrêter. Je suis en plein self-care.",
+                    "Forcer un corps qui dit non, c'est manquer de respect à sa propre humanité."
+                ]
+            },
+            agenda: {
+                fatigué: [
+                    "J'ai une réunion dans {hours}h. Impossible de m'y présenter en sueur et à bout de souffle.",
+                    "Ma journée est chargée et j'ai besoin de préserver mon énergie pour {task}.",
+                    "Entre le boulot et la vie, il reste exactement 0 minute pour courir. J'ai vérifié."
+                ],
+                flemme: [
+                    "J'ai prévu de {task} et c'est absolument impossible à décaler.",
+                    "Mon agenda est blindé. Bon OK, c'est Netflix à 20h, mais c'est un engagement.",
+                    "Je dois {task}. C'est pas négociable. La course, si."
+                ],
+                stressé: [
+                    "Ma to-do list fait 3 pages. Rajouter du running là-dessus c'est de la cruauté.",
+                    "J'ai {hours} deadlines cette semaine. Le seul running que je fais, c'est après le temps.",
+                    "Si je cours maintenant, je n'aurai jamais le temps de {task}. C'est mathématique."
+                ],
+                "bonne humeur": [
+                    "J'ai trop de trucs cools prévus aujourd'hui pour perdre 1h à transpirer dehors !",
+                    "Mon planning est rempli d'activités qui me rendent heureux. Le running, euh... non.",
+                    "Je préfère consacrer mon temps libre à {task}. La joie avant l'effort !"
+                ],
+                grognon: [
+                    "J'ai déjà trop de trucs à faire. STOP. Pas de running en plus.",
+                    "On me demande DÉJÀ trop dans une journée. Ajoutez pas du cardio là-dessus.",
+                    "Ma journée est un enfer et tu veux que je coure EN PLUS ? Non."
+                ],
+                philosophe: [
+                    "Le temps est une ressource finie. Aujourd'hui, je choisis de l'investir dans {task}.",
+                    "Chaque jour a 24h. Certaines sont pour l'effort, d'autres pour l'être. Aujourd'hui, je suis.",
+                    "L'agenda est le miroir de nos priorités. Aujourd'hui, ma priorité c'est pas le 5K."
+                ]
+            },
+            philosophique: {
+                fatigué: [
+                    "Si je ne cours pas, personne ne le saura. L'arbre qui tombe sans témoin fait-il du bruit ?",
+                    "La fatigue est le langage de l'âme. Et là, mon âme parle très fort.",
+                    "Pourquoi courir quand on peut exister, simplement, allongé ?"
+                ],
+                flemme: [
+                    "Courir est une fuite. Mais fuir quoi exactement ? Je préfère rester et affronter... mon canapé.",
+                    "La course à pied n'a aucun sens. On revient toujours au point de départ.",
+                    "Sisyphe poussait son rocher. Moi je refuse de pousser mes jambes. C'est un progrès."
+                ],
+                stressé: [
+                    "L'homme moderne court déjà assez vite. Littéralement et métaphoriquement. Pause.",
+                    "Courir pour fuir le stress, c'est comme éteindre un feu avec de l'essence.",
+                    "La vraie performance, c'est d'avoir le courage de ne rien faire."
+                ],
+                "bonne humeur": [
+                    "Je suis heureux sans courir. Preuve que le bonheur n'est pas dans les baskets.",
+                    "La joie est déjà là. Pourquoi aller la chercher sur un trottoir en sueur ?",
+                    "Le bonheur est dans le repos. Les stoïciens l'ont dit. Probablement."
+                ],
+                grognon: [
+                    "Quel est le sens de courir en cercle ? Aucun. Comme la vie. Je reste au lit.",
+                    "On naît, on souffre, on court, on souffre plus. Je choisis de couper l'étape running.",
+                    "Le nihilisme appliqué au sport : rien n'a de sens, donc autant rester assis."
+                ],
+                philosophe: [
+                    "« Je ne cours pas, donc je suis. » — Descartes (probablement)",
+                    "L'immobilité est le dernier acte de rébellion dans un monde qui nous pousse à performer.",
+                    "Courir est humain. Se reposer est divin. Aujourd'hui, je choisis la divinité."
+                ]
+            },
+            technique: {
+                fatigué: [
+                    "Mes chaussures de running sont {shoe_problem}. Impossible de courir dans ces conditions.",
+                    "Ma montre GPS est déchargée. Sans données Strava, ça ne compte pas.",
+                    "Mon {gear} est au sale. C'est pas de ma faute si la machine à laver est lente."
+                ],
+                flemme: [
+                    "J'ai pas trouvé mes chaussettes de running. Les autres, ça donne des ampoules.",
+                    "Mon playlist running est nulle en ce moment. Pas de musique = pas de motivation.",
+                    "Mon {gear} est {shoe_problem}. Le temps de commander un nouveau... on verra la semaine prochaine."
+                ],
+                stressé: [
+                    "Ma montre m'a rappelé que ma FC repos est élevée. Trop risqué de courir là-dessus.",
+                    "L'app de running a crashé. C'est un signe. L'univers digital me dit de rester.",
+                    "Mon plan d'entraînement dit 'repos'. Enfin je crois. J'ai pas vérifié mais c'est cohérent."
+                ],
+                "bonne humeur": [
+                    "Mes baskets méritent aussi de se reposer ! Je pense à leur longévité.",
+                    "J'économise le kilométrage de mes chaussures pour un jour vraiment important.",
+                    "Ma tenue de running est clean et repassée. Trop belle pour transpirer dedans."
+                ],
+                grognon: [
+                    "Mes chaussures sont {shoe_problem} et tout le reste de mon équipement aussi.",
+                    "Cette appli de running qui me spamme de notifications... ça me dégoûte du sport.",
+                    "La semelle de mes baskets est usée. À ce prix-là, je refuse de ruiner mon matériel."
+                ],
+                philosophe: [
+                    "L'outil ne fait pas le coureur, certes. Mais sans {gear} propre, suis-je vraiment un coureur ?",
+                    "Dépendre de la technologie pour courir... N'est-ce pas déjà un échec philosophique ?",
+                    "Si mes chaussures pouvaient parler, elles diraient 'repos'. J'écoute mes chaussures."
+                ]
+            },
+            absurde: {
+                fatigué: [
+                    "Mon horoscope dit que le Mercure est en rétrograde. Pas de running en rétrograde.",
+                    "J'ai rêvé que je courais cette nuit. Ça compte double. Journée off.",
+                    "Les pigeons devant chez moi m'ont regardé bizarre. Mauvais présage pour le cardio."
+                ],
+                flemme: [
+                    "J'ai fait tomber ma cuillère ce matin. C'est le signe universel du 'reste chez toi'.",
+                    "Ma plante verte a l'air triste. Je dois rester pour lui tenir compagnie.",
+                    "J'ai lu que les crevettes ont le cœur dans la tête. Ça m'a trop perturbé pour courir."
+                ],
+                stressé: [
+                    "Mon voisin a démarré sa tondeuse. L'énergie sonore ambiante a consommé mon quota cardio.",
+                    "Le chat m'a fixé pendant 10 secondes. Il sait quelque chose. Je sors pas.",
+                    "L'air contient exactement trop de molécules aujourd'hui. Mes poumons protestent par avance."
+                ],
+                "bonne humeur": [
+                    "Je suis tellement de bonne humeur que mes jambes flottent. Impossible de courir en lévitant.",
+                    "Un papillon s'est posé sur ma fenêtre. C'est magique. Pas question de briser ce moment.",
+                    "Mon sourire est tellement large qu'il crée une résistance aérodynamique. Pas optimal pour courir."
+                ],
+                grognon: [
+                    "La Terre tourne déjà à 1 670 km/h. Ça suffit comme exercice pour aujourd'hui.",
+                    "Mon double quantique dans un univers parallèle court pour moi. C'est prouvé. Presque.",
+                    "J'ai marché jusqu'au frigo 7 fois. C'est de l'interval training."
+                ],
+                philosophe: [
+                    "Si je cours à la même vitesse que la rotation terrestre mais en sens inverse, je suis immobile. Autant rester assis.",
+                    "Schrödinger n'a jamais dit si son chat courait ou pas. Le doute persiste. Moi aussi.",
+                    "Les escargots vivent 5 ans sans jamais courir. Et si c'étaient eux les vrais sages ?"
+                ]
+            }
+        };
+
+        const weatherOptions = ["gris", "froid", "chaud", "humide", "venteux", "menaçant"];
+        const bodyParts = ["genou", "dos", "mollet", "pied gauche", "orteil mystérieux", "tibia"];
+        const tasks = ["ranger mon bureau", "regarder cette série", "appeler ma mère", "réorganiser mes placards", "méditer", "faire une sieste réparatrice"];
+        const hours = ["2", "3", "4", "1"];
+        const gears = ["short", "t-shirt technique", "brassard de téléphone", "bandeau anti-transpiration", "cardio-fréquencemètre"];
+        const shoeProblems = ["trouées", "encore mouillées d'hier", "introuvables", "trop neuves pour être abîmées", "en fin de vie"];
+
+        const levelLabels = ["Crédible", "Modéré", "Exagéré", "Absurde", "Mythomane pro"];
+
+        function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
+
+        function fillTemplate(text) {
+            return text
+                .replace(/\{weather\}/g, pick(weatherOptions))
+                .replace(/\{body_part\}/g, pick(bodyParts))
+                .replace(/\{task\}/g, pick(tasks))
+                .replace(/\{hours\}/g, pick(hours))
+                .replace(/\{gear\}/g, pick(gears))
+                .replace(/\{shoe_problem\}/g, pick(shoeProblems));
+        }
+
+        // Selection logic
+        function setupGrid(gridId, stateKey) {
+            const grid = document.getElementById(gridId);
+            grid.addEventListener("click", (e) => {
+                const btn = e.target.closest(".option-btn");
+                if (!btn) return;
+                grid.querySelectorAll(".option-btn").forEach(b => b.classList.remove("selected"));
+                btn.classList.add("selected");
+                state[stateKey] = btn.dataset.value;
+            });
+        }
+
+        setupGrid("mood-grid", "mood");
+        setupGrid("type-grid", "type");
+
+        // Slider
+        const slider = document.getElementById("level-slider");
+        const levelLabel = document.getElementById("level-label");
+        slider.addEventListener("input", () => {
+            state.level = parseInt(slider.value);
+            levelLabel.textContent = levelLabels[state.level - 1];
+        });
+
+        // Generate
+        document.getElementById("generate-btn").addEventListener("click", () => {
+            if (!state.mood || !state.type) {
+                alert("Choisis ton humeur et un type d'excuse d'abord ! 😅");
+                return;
+            }
+
+            const typeExcuses = excuses[state.type];
+            const moodExcuses = typeExcuses[state.mood];
+            let excuse = pick(moodExcuses);
+            excuse = fillTemplate(excuse);
+
+            // Add flair based on level
+            const prefixes = {
+                1: "",
+                2: "",
+                3: "Écoute, ",
+                4: "Je te jure sur ma collection de médailles imaginaires, ",
+                5: "Dieu m'est témoin, les astres sont alignés contre moi et "
+            };
+
+            const suffixes = {
+                1: "",
+                2: " 🤷",
+                3: " Et c'est non négociable. 💅",
+                4: " D'ailleurs mon kiné / coach / chaman me l'a confirmé. 🔮",
+                5: " La science, l'astrologie ET mon chat sont d'accord avec moi. Fin du débat. 🏆"
+            };
+
+            const finalExcuse = prefixes[state.level] + excuse + suffixes[state.level];
+
+            const resultEl = document.getElementById("result");
+            const textEl = document.getElementById("excuse-text");
+            textEl.textContent = `« ${finalExcuse} »`;
+            resultEl.classList.remove("hidden");
+            resultEl.style.animation = "none";
+            resultEl.offsetHeight; // trigger reflow
+            resultEl.style.animation = "fadeIn 0.3s ease";
+        });
+
+        // Copy
+        document.getElementById("copy-btn").addEventListener("click", () => {
+            const text = document.getElementById("excuse-text").textContent;
+            navigator.clipboard.writeText(text).then(() => {
+                const btn = document.getElementById("copy-btn");
+                btn.textContent = "✅ Copié !";
+                setTimeout(() => { btn.textContent = "📋 Copier l'excuse"; }, 2000);
+            });
+        });
+    })();
+    </script>
+</body>
+</html>
