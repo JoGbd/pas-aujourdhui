@@ -594,90 +594,221 @@
 
         const levelLabels = ["Crédible", "Modéré", "Exagéré", "Absurde", "Mythomane pro"];
 
-        // GIF search terms mapped to mood + type
-        const gifSearchTerms = {
+        // Curated GIF URLs (GIPHY media CDN - no API key needed)
+        const gifLibrary = {
             météo: {
-                fatigué: ["rain sleeping", "cozy blanket rain", "lazy rainy day"],
-                flemme: ["lazy cat rain", "nope rain", "staying home rain"],
-                stressé: ["stressed rain", "panic weather", "running away rain"],
-                "bonne humeur": ["happy indoors", "cozy vibes", "warm blanket happy"],
-                grognon: ["angry rain", "grumpy weather", "hate rain"],
-                philosophe: ["contemplating rain", "deep thoughts", "staring window rain"]
+                fatigué: [
+                    "https://media.giphy.com/media/l0MYt5jPR6QX5APm0/giphy.gif",
+                    "https://media.giphy.com/media/xT9IgDEI1iZyb2wqo8/giphy.gif",
+                    "https://media.giphy.com/media/3o7TKqnN349PBUtGFO/giphy.gif"
+                ],
+                flemme: [
+                    "https://media.giphy.com/media/10VbdHyZElXqso/giphy.gif",
+                    "https://media.giphy.com/media/l4FGuhL4U2WSOXsmI/giphy.gif",
+                    "https://media.giphy.com/media/3o7aD2saalBwwftBIY/giphy.gif"
+                ],
+                stressé: [
+                    "https://media.giphy.com/media/l2YWs1NexTst9YmFG/giphy.gif",
+                    "https://media.giphy.com/media/3o6Zt0hNCfak3QCqsw/giphy.gif",
+                    "https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif"
+                ],
+                "bonne humeur": [
+                    "https://media.giphy.com/media/5VKbvrjxpVJCM/giphy.gif",
+                    "https://media.giphy.com/media/l0HlHFRbmaZtBRhXG/giphy.gif",
+                    "https://media.giphy.com/media/3NtY188QaxDdC/giphy.gif"
+                ],
+                grognon: [
+                    "https://media.giphy.com/media/l1J9u3TZfpmeDLkD6/giphy.gif",
+                    "https://media.giphy.com/media/3o7TKxZzyBk4IlS7Is/giphy.gif",
+                    "https://media.giphy.com/media/WrxoaVPiq0cG4/giphy.gif"
+                ],
+                philosophe: [
+                    "https://media.giphy.com/media/a5viI92PAF89q/giphy.gif",
+                    "https://media.giphy.com/media/3o7TKTDn976rzVgky4/giphy.gif",
+                    "https://media.giphy.com/media/l2Je0MFGP8Ik3cRNe/giphy.gif"
+                ]
             },
             santé: {
-                fatigué: ["tired sleeping", "exhausted nap", "cant move tired"],
-                flemme: ["fake injury", "pretend sick", "lazy stretching"],
-                stressé: ["heart racing stress", "panic attack funny", "overwhelmed"],
-                "bonne humeur": ["self care day", "spa relax", "treat yourself"],
-                grognon: ["everything hurts", "pain everywhere", "aching body"],
-                philosophe: ["zen meditation", "inner peace", "namaste funny"]
+                fatigué: [
+                    "https://media.giphy.com/media/xT8qBvOmIEWXxMPfEo/giphy.gif",
+                    "https://media.giphy.com/media/3o6ZtpxSZbQRRnwCKQ/giphy.gif",
+                    "https://media.giphy.com/media/l0MYGHCEJOh6j4cNi/giphy.gif"
+                ],
+                flemme: [
+                    "https://media.giphy.com/media/3o7TKB3oIfq46DDhOE/giphy.gif",
+                    "https://media.giphy.com/media/l46CyJmS9KUbokzsI/giphy.gif",
+                    "https://media.giphy.com/media/3ohzdIuqJoo8QdKlnW/giphy.gif"
+                ],
+                stressé: [
+                    "https://media.giphy.com/media/l1J9EdzfOSgfyueLm/giphy.gif",
+                    "https://media.giphy.com/media/l0HlvtIPdijBth3MQ/giphy.gif",
+                    "https://media.giphy.com/media/NTur7XlVDUdqM/giphy.gif"
+                ],
+                "bonne humeur": [
+                    "https://media.giphy.com/media/3ohzdYJK1lneMFnnig/giphy.gif",
+                    "https://media.giphy.com/media/l0HlNQ03J5JxX2rGU/giphy.gif",
+                    "https://media.giphy.com/media/l3mZrLxM4iZaQlvNe/giphy.gif"
+                ],
+                grognon: [
+                    "https://media.giphy.com/media/3o6gEgkb5xqAyMw5Og/giphy.gif",
+                    "https://media.giphy.com/media/l2JhORT5IFnj6ioko/giphy.gif",
+                    "https://media.giphy.com/media/3ohzdQ1IynzclJldUQ/giphy.gif"
+                ],
+                philosophe: [
+                    "https://media.giphy.com/media/d3mlE7uhX8KFgEmY/giphy.gif",
+                    "https://media.giphy.com/media/3o7btPCcdNniyf0ArS/giphy.gif",
+                    "https://media.giphy.com/media/l0HlMPcbD4jGDMXWU/giphy.gif"
+                ]
             },
             agenda: {
-                fatigué: ["too busy tired", "overwhelmed schedule", "no time sleep"],
-                flemme: ["busy doing nothing", "fake busy", "pretend working"],
-                stressé: ["deadline panic", "too many meetings", "schedule chaos"],
-                "bonne humeur": ["having fun instead", "better things to do", "party instead"],
-                grognon: ["hate meetings", "fed up work", "done with everything"],
-                philosophe: ["time is relative", "time flies", "carpe diem lazy"]
+                fatigué: [
+                    "https://media.giphy.com/media/l2JehQ2GitHGdVG9Y/giphy.gif",
+                    "https://media.giphy.com/media/3o6Ztjfw2pRRyGH5vy/giphy.gif",
+                    "https://media.giphy.com/media/26BRzozg4TCBXv6QU/giphy.gif"
+                ],
+                flemme: [
+                    "https://media.giphy.com/media/l4FGp6wKxMULON88U/giphy.gif",
+                    "https://media.giphy.com/media/5wWf7GR2nhgamhRnEuA/giphy.gif",
+                    "https://media.giphy.com/media/l0HlPystfePnAI3G8/giphy.gif"
+                ],
+                stressé: [
+                    "https://media.giphy.com/media/l1KVaj5UcbHwrBMqI/giphy.gif",
+                    "https://media.giphy.com/media/26xBI73gWquCBBCDe/giphy.gif",
+                    "https://media.giphy.com/media/3oKIPnAiaMCws8nOsE/giphy.gif"
+                ],
+                "bonne humeur": [
+                    "https://media.giphy.com/media/l0MYt5jPR6QX5APm0/giphy.gif",
+                    "https://media.giphy.com/media/3NtY188QaxDdC/giphy.gif",
+                    "https://media.giphy.com/media/l0HlHFRbmaZtBRhXG/giphy.gif"
+                ],
+                grognon: [
+                    "https://media.giphy.com/media/hyMFaxhuQkZTq/giphy.gif",
+                    "https://media.giphy.com/media/l1J9u3TZfpmeDLkD6/giphy.gif",
+                    "https://media.giphy.com/media/3o6gEgkb5xqAyMw5Og/giphy.gif"
+                ],
+                philosophe: [
+                    "https://media.giphy.com/media/a5viI92PAF89q/giphy.gif",
+                    "https://media.giphy.com/media/3o7TKTDn976rzVgky4/giphy.gif",
+                    "https://media.giphy.com/media/d3mlE7uhX8KFgEmY/giphy.gif"
+                ]
             },
             philosophique: {
-                fatigué: ["existential crisis bed", "deep sleep philosophy", "meaning of life tired"],
-                flemme: ["why bother", "pointless effort", "sisyphus funny"],
-                stressé: ["overthinking", "existential dread funny", "too much thinking"],
-                "bonne humeur": ["happiness philosophy", "joy of doing nothing", "bliss ignorance"],
-                grognon: ["nihilism funny", "life is meaningless", "grumpy philosopher"],
-                philosophe: ["thinking man", "big brain time", "galaxy brain"]
+                fatigué: [
+                    "https://media.giphy.com/media/a5viI92PAF89q/giphy.gif",
+                    "https://media.giphy.com/media/xT8qBvOmIEWXxMPfEo/giphy.gif",
+                    "https://media.giphy.com/media/3o7TKTDn976rzVgky4/giphy.gif"
+                ],
+                flemme: [
+                    "https://media.giphy.com/media/10VbdHyZElXqso/giphy.gif",
+                    "https://media.giphy.com/media/d3mlE7uhX8KFgEmY/giphy.gif",
+                    "https://media.giphy.com/media/3ohzdIuqJoo8QdKlnW/giphy.gif"
+                ],
+                stressé: [
+                    "https://media.giphy.com/media/l0HlvtIPdijBth3MQ/giphy.gif",
+                    "https://media.giphy.com/media/NTur7XlVDUdqM/giphy.gif",
+                    "https://media.giphy.com/media/l2Je0MFGP8Ik3cRNe/giphy.gif"
+                ],
+                "bonne humeur": [
+                    "https://media.giphy.com/media/5VKbvrjxpVJCM/giphy.gif",
+                    "https://media.giphy.com/media/3ohzdYJK1lneMFnnig/giphy.gif",
+                    "https://media.giphy.com/media/l0HlNQ03J5JxX2rGU/giphy.gif"
+                ],
+                grognon: [
+                    "https://media.giphy.com/media/hyMFaxhuQkZTq/giphy.gif",
+                    "https://media.giphy.com/media/WrxoaVPiq0cG4/giphy.gif",
+                    "https://media.giphy.com/media/3o6Zt0hNCfak3QCqsw/giphy.gif"
+                ],
+                philosophe: [
+                    "https://media.giphy.com/media/d3mlE7uhX8KFgEmY/giphy.gif",
+                    "https://media.giphy.com/media/a5viI92PAF89q/giphy.gif",
+                    "https://media.giphy.com/media/3o7btPCcdNniyf0ArS/giphy.gif"
+                ]
             },
             technique: {
-                fatigué: ["broken equipment", "technical difficulties", "error 404"],
-                flemme: ["missing socks", "lost keys funny", "cant find stuff"],
-                stressé: ["app crash", "technology fail", "phone dead"],
-                "bonne humeur": ["new shoes happy", "shopping instead", "retail therapy"],
-                grognon: ["broken shoes angry", "equipment fail rage", "nothing works"],
-                philosophe: ["technology deep", "man vs machine", "tools meaning"]
+                fatigué: [
+                    "https://media.giphy.com/media/l2JehQ2GitHGdVG9Y/giphy.gif",
+                    "https://media.giphy.com/media/xT8qBvOmIEWXxMPfEo/giphy.gif",
+                    "https://media.giphy.com/media/3o6ZtpxSZbQRRnwCKQ/giphy.gif"
+                ],
+                flemme: [
+                    "https://media.giphy.com/media/5wWf7GR2nhgamhRnEuA/giphy.gif",
+                    "https://media.giphy.com/media/l4FGp6wKxMULON88U/giphy.gif",
+                    "https://media.giphy.com/media/10VbdHyZElXqso/giphy.gif"
+                ],
+                stressé: [
+                    "https://media.giphy.com/media/l1KVaj5UcbHwrBMqI/giphy.gif",
+                    "https://media.giphy.com/media/3oKIPnAiaMCws8nOsE/giphy.gif",
+                    "https://media.giphy.com/media/l0HlBO7eyXzSZkJri/giphy.gif"
+                ],
+                "bonne humeur": [
+                    "https://media.giphy.com/media/l0HlHFRbmaZtBRhXG/giphy.gif",
+                    "https://media.giphy.com/media/3NtY188QaxDdC/giphy.gif",
+                    "https://media.giphy.com/media/5VKbvrjxpVJCM/giphy.gif"
+                ],
+                grognon: [
+                    "https://media.giphy.com/media/3o6gEgkb5xqAyMw5Og/giphy.gif",
+                    "https://media.giphy.com/media/l1J9u3TZfpmeDLkD6/giphy.gif",
+                    "https://media.giphy.com/media/hyMFaxhuQkZTq/giphy.gif"
+                ],
+                philosophe: [
+                    "https://media.giphy.com/media/3o7TKTDn976rzVgky4/giphy.gif",
+                    "https://media.giphy.com/media/l2Je0MFGP8Ik3cRNe/giphy.gif",
+                    "https://media.giphy.com/media/d3mlE7uhX8KFgEmY/giphy.gif"
+                ]
             },
             absurde: {
-                fatigué: ["cat staring", "pigeon funny", "weird dream"],
-                flemme: ["sloth life", "doing nothing champion", "plant vibes"],
-                stressé: ["conspiracy theory", "aliens funny", "paranormal"],
-                "bonne humeur": ["butterfly magical", "unicorn vibes", "floating happy"],
-                grognon: ["earth spinning", "flat earth angry", "physics rage"],
-                philosophe: ["quantum physics funny", "snail wisdom", "deep universe"]
+                fatigué: [
+                    "https://media.giphy.com/media/3o6Zt0hNCfak3QCqsw/giphy.gif",
+                    "https://media.giphy.com/media/l2JehQ2GitHGdVG9Y/giphy.gif",
+                    "https://media.giphy.com/media/3ohzdIuqJoo8QdKlnW/giphy.gif"
+                ],
+                flemme: [
+                    "https://media.giphy.com/media/10VbdHyZElXqso/giphy.gif",
+                    "https://media.giphy.com/media/3o7TKB3oIfq46DDhOE/giphy.gif",
+                    "https://media.giphy.com/media/l46CyJmS9KUbokzsI/giphy.gif"
+                ],
+                stressé: [
+                    "https://media.giphy.com/media/NTur7XlVDUdqM/giphy.gif",
+                    "https://media.giphy.com/media/l1J9EdzfOSgfyueLm/giphy.gif",
+                    "https://media.giphy.com/media/3oKIPnAiaMCws8nOsE/giphy.gif"
+                ],
+                "bonne humeur": [
+                    "https://media.giphy.com/media/3NtY188QaxDdC/giphy.gif",
+                    "https://media.giphy.com/media/5VKbvrjxpVJCM/giphy.gif",
+                    "https://media.giphy.com/media/l0HlNQ03J5JxX2rGU/giphy.gif"
+                ],
+                grognon: [
+                    "https://media.giphy.com/media/WrxoaVPiq0cG4/giphy.gif",
+                    "https://media.giphy.com/media/3o6Zt0hNCfak3QCqsw/giphy.gif",
+                    "https://media.giphy.com/media/hyMFaxhuQkZTq/giphy.gif"
+                ],
+                philosophe: [
+                    "https://media.giphy.com/media/a5viI92PAF89q/giphy.gif",
+                    "https://media.giphy.com/media/3o7btPCcdNniyf0ArS/giphy.gif",
+                    "https://media.giphy.com/media/l0HlMPcbD4jGDMXWU/giphy.gif"
+                ]
             }
         };
 
-        const GIPHY_API_KEY = "dc6zaTOxFJmzC"; // Public beta key
-
-        let currentGifSearch = "";
-
-        async function fetchGif(searchTerms) {
-            const term = pick(searchTerms);
-            currentGifSearch = term;
+        function showGif(mood, type) {
             const gifImg = document.getElementById("gif-img");
             const gifLoading = document.getElementById("gif-loading");
 
             gifImg.style.display = "none";
             gifLoading.style.display = "flex";
+            gifLoading.textContent = "🎬 Chargement du mème...";
 
-            try {
-                const offset = Math.floor(Math.random() * 20);
-                const res = await fetch(
-                    `https://api.giphy.com/v1/gifs/search?api_key=${GIPHY_API_KEY}&q=${encodeURIComponent(term)}&limit=1&offset=${offset}&rating=pg`
-                );
-                const data = await res.json();
-                if (data.data && data.data.length > 0) {
-                    const gif = data.data[0];
-                    gifImg.src = gif.images.downsized_medium.url;
-                    gifImg.onload = () => {
-                        gifLoading.style.display = "none";
-                        gifImg.style.display = "block";
-                    };
-                } else {
-                    gifLoading.textContent = "😅 Pas de GIF trouvé, mais l'excuse est quand même valable !";
-                }
-            } catch (e) {
-                gifLoading.textContent = "📡 GIF indisponible (pas de connexion ?)";
-            }
+            const gifs = gifLibrary[type][mood];
+            const url = pick(gifs);
+
+            gifImg.src = url;
+            gifImg.onload = () => {
+                gifLoading.style.display = "none";
+                gifImg.style.display = "block";
+            };
+            gifImg.onerror = () => {
+                gifLoading.textContent = "😅 GIF indisponible, mais l'excuse tient toujours !";
+            };
         }
 
         function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
@@ -755,15 +886,13 @@
             resultEl.style.animation = "fadeIn 0.3s ease";
 
             // Fetch matching GIF
-            const searchTerms = gifSearchTerms[state.type][state.mood];
-            fetchGif(searchTerms);
+            showGif(state.mood, state.type);
         });
 
         // Refresh GIF button
         document.getElementById("refresh-gif-btn").addEventListener("click", () => {
             if (state.mood && state.type) {
-                const searchTerms = gifSearchTerms[state.type][state.mood];
-                fetchGif(searchTerms);
+                showGif(state.mood, state.type);
             }
         });
 
