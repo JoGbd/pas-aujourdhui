@@ -377,6 +377,7 @@
             <p class="excuse-text" id="excuse-text"></p>
             <div class="actions-row">
                 <button class="copy-btn" id="copy-btn">📋 Copier l'excuse</button>
+                <button class="copy-btn" id="copy-gif-btn">🖼️ Copier le GIF</button>
                 <button class="refresh-gif-btn" id="refresh-gif-btn">🎲 Autre GIF</button>
             </div>
         </div>
@@ -904,6 +905,48 @@
                 btn.textContent = "✅ Copié !";
                 setTimeout(() => { btn.textContent = "📋 Copier l'excuse"; }, 2000);
             });
+        });
+
+        // Copy GIF as image blob to clipboard (for pasting in conversations)
+        document.getElementById("copy-gif-btn").addEventListener("click", async () => {
+            const gifImg = document.getElementById("gif-img");
+            const btn = document.getElementById("copy-gif-btn");
+
+            if (!gifImg.src || gifImg.style.display === "none") return;
+
+            try {
+                // Fetch the GIF as blob and copy to clipboard
+                const response = await fetch(gifImg.src);
+                const blob = await response.blob();
+
+                // Try clipboard API with image (works in modern browsers)
+                // Most chat apps accept pasted images as PNG
+                const canvas = document.createElement("canvas");
+                canvas.width = gifImg.naturalWidth;
+                canvas.height = gifImg.naturalHeight;
+                const ctx = canvas.getContext("2d");
+                ctx.drawImage(gifImg, 0, 0);
+
+                canvas.toBlob(async (pngBlob) => {
+                    try {
+                        await navigator.clipboard.write([
+                            new ClipboardItem({ "image/png": pngBlob })
+                        ]);
+                        btn.textContent = "✅ GIF copié !";
+                        setTimeout(() => { btn.textContent = "🖼️ Copier le GIF"; }, 2000);
+                    } catch (e) {
+                        // Fallback: copy the GIF URL
+                        await navigator.clipboard.writeText(gifImg.src);
+                        btn.textContent = "✅ Lien copié !";
+                        setTimeout(() => { btn.textContent = "🖼️ Copier le GIF"; }, 2000);
+                    }
+                }, "image/png");
+            } catch (e) {
+                // Final fallback: copy URL
+                await navigator.clipboard.writeText(gifImg.src);
+                btn.textContent = "✅ Lien copié !";
+                setTimeout(() => { btn.textContent = "🖼️ Copier le GIF"; }, 2000);
+            }
         });
     })();
     </script>
