@@ -215,6 +215,30 @@
         animation: fadeIn 0.3s ease;
       }
 
+      .result-card .gif-container {
+        margin-bottom: 1.25rem;
+        border-radius: 0.625rem;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+      }
+
+      .result-card .gif-container img {
+        max-width: 100%;
+        max-height: 280px;
+        border-radius: 0.625rem;
+        object-fit: cover;
+      }
+
+      .result-card .gif-loading {
+        height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--cp-text-muted);
+        font-size: 0.9rem;
+      }
+
       .result-card .excuse-text {
         font-size: 1.2rem;
         line-height: 1.6;
@@ -223,7 +247,15 @@
         margin-bottom: 1rem;
       }
 
-      .result-card .copy-btn {
+      .result-card .actions-row {
+        display: flex;
+        gap: 0.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      .result-card .copy-btn,
+      .result-card .refresh-gif-btn {
         padding: 0.5rem 1rem;
         border: 1px solid var(--cp-border);
         border-radius: 0.625rem;
@@ -235,7 +267,8 @@
         transition: all 0.15s ease;
       }
 
-      .result-card .copy-btn:hover {
+      .result-card .copy-btn:hover,
+      .result-card .refresh-gif-btn:hover {
         border-color: var(--cp-accent);
         color: var(--cp-accent);
       }
@@ -337,8 +370,15 @@
         <button class="generate-btn" id="generate-btn">✨ Générer mon excuse</button>
 
         <div class="result-card hidden" id="result">
+            <div class="gif-container" id="gif-container">
+                <div class="gif-loading" id="gif-loading">🎬 Chargement du mème...</div>
+                <img id="gif-img" src="" alt="Mème excuse" style="display:none;">
+            </div>
             <p class="excuse-text" id="excuse-text"></p>
-            <button class="copy-btn" id="copy-btn">📋 Copier l'excuse</button>
+            <div class="actions-row">
+                <button class="copy-btn" id="copy-btn">📋 Copier l'excuse</button>
+                <button class="refresh-gif-btn" id="refresh-gif-btn">🎲 Autre GIF</button>
+            </div>
         </div>
 
         <footer>
@@ -554,6 +594,92 @@
 
         const levelLabels = ["Crédible", "Modéré", "Exagéré", "Absurde", "Mythomane pro"];
 
+        // GIF search terms mapped to mood + type
+        const gifSearchTerms = {
+            météo: {
+                fatigué: ["rain sleeping", "cozy blanket rain", "lazy rainy day"],
+                flemme: ["lazy cat rain", "nope rain", "staying home rain"],
+                stressé: ["stressed rain", "panic weather", "running away rain"],
+                "bonne humeur": ["happy indoors", "cozy vibes", "warm blanket happy"],
+                grognon: ["angry rain", "grumpy weather", "hate rain"],
+                philosophe: ["contemplating rain", "deep thoughts", "staring window rain"]
+            },
+            santé: {
+                fatigué: ["tired sleeping", "exhausted nap", "cant move tired"],
+                flemme: ["fake injury", "pretend sick", "lazy stretching"],
+                stressé: ["heart racing stress", "panic attack funny", "overwhelmed"],
+                "bonne humeur": ["self care day", "spa relax", "treat yourself"],
+                grognon: ["everything hurts", "pain everywhere", "aching body"],
+                philosophe: ["zen meditation", "inner peace", "namaste funny"]
+            },
+            agenda: {
+                fatigué: ["too busy tired", "overwhelmed schedule", "no time sleep"],
+                flemme: ["busy doing nothing", "fake busy", "pretend working"],
+                stressé: ["deadline panic", "too many meetings", "schedule chaos"],
+                "bonne humeur": ["having fun instead", "better things to do", "party instead"],
+                grognon: ["hate meetings", "fed up work", "done with everything"],
+                philosophe: ["time is relative", "time flies", "carpe diem lazy"]
+            },
+            philosophique: {
+                fatigué: ["existential crisis bed", "deep sleep philosophy", "meaning of life tired"],
+                flemme: ["why bother", "pointless effort", "sisyphus funny"],
+                stressé: ["overthinking", "existential dread funny", "too much thinking"],
+                "bonne humeur": ["happiness philosophy", "joy of doing nothing", "bliss ignorance"],
+                grognon: ["nihilism funny", "life is meaningless", "grumpy philosopher"],
+                philosophe: ["thinking man", "big brain time", "galaxy brain"]
+            },
+            technique: {
+                fatigué: ["broken equipment", "technical difficulties", "error 404"],
+                flemme: ["missing socks", "lost keys funny", "cant find stuff"],
+                stressé: ["app crash", "technology fail", "phone dead"],
+                "bonne humeur": ["new shoes happy", "shopping instead", "retail therapy"],
+                grognon: ["broken shoes angry", "equipment fail rage", "nothing works"],
+                philosophe: ["technology deep", "man vs machine", "tools meaning"]
+            },
+            absurde: {
+                fatigué: ["cat staring", "pigeon funny", "weird dream"],
+                flemme: ["sloth life", "doing nothing champion", "plant vibes"],
+                stressé: ["conspiracy theory", "aliens funny", "paranormal"],
+                "bonne humeur": ["butterfly magical", "unicorn vibes", "floating happy"],
+                grognon: ["earth spinning", "flat earth angry", "physics rage"],
+                philosophe: ["quantum physics funny", "snail wisdom", "deep universe"]
+            }
+        };
+
+        const GIPHY_API_KEY = "dc6zaTOxFJmzC"; // Public beta key
+
+        let currentGifSearch = "";
+
+        async function fetchGif(searchTerms) {
+            const term = pick(searchTerms);
+            currentGifSearch = term;
+            const gifImg = document.getElementById("gif-img");
+            const gifLoading = document.getElementById("gif-loading");
+
+            gifImg.style.display = "none";
+            gifLoading.style.display = "flex";
+
+            try {
+                const offset = Math.floor(Math.random() * 20);
+                const res = await fetch(
+                    `https://api.giphy.com/v1/gifs/search?api_key=${GIPHY_API_KEY}&q=${encodeURIComponent(term)}&limit=1&offset=${offset}&rating=pg`
+                );
+                const data = await res.json();
+                if (data.data && data.data.length > 0) {
+                    const gif = data.data[0];
+                    gifImg.src = gif.images.downsized_medium.url;
+                    gifImg.onload = () => {
+                        gifLoading.style.display = "none";
+                        gifImg.style.display = "block";
+                    };
+                } else {
+                    gifLoading.textContent = "😅 Pas de GIF trouvé, mais l'excuse est quand même valable !";
+                }
+            } catch (e) {
+                gifLoading.textContent = "📡 GIF indisponible (pas de connexion ?)";
+            }
+        }
+
         function pick(arr) { return arr[Math.floor(Math.random() * arr.length)]; }
 
         function fillTemplate(text) {
@@ -627,6 +753,18 @@
             resultEl.style.animation = "none";
             resultEl.offsetHeight; // trigger reflow
             resultEl.style.animation = "fadeIn 0.3s ease";
+
+            // Fetch matching GIF
+            const searchTerms = gifSearchTerms[state.type][state.mood];
+            fetchGif(searchTerms);
+        });
+
+        // Refresh GIF button
+        document.getElementById("refresh-gif-btn").addEventListener("click", () => {
+            if (state.mood && state.type) {
+                const searchTerms = gifSearchTerms[state.type][state.mood];
+                fetchGif(searchTerms);
+            }
         });
 
         // Copy
